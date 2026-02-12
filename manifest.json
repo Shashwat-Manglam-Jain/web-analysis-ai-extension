@@ -1,0 +1,29 @@
+
+{
+  "name": "Website Analysis",
+  "description": "Analyze visited websites",
+  "version": "1.0",
+  "manifest_version": 3,
+
+  "action": {
+    "default_popup": "index.html",
+    "default_icon": "icon.png"
+  },
+
+  "background": {
+    "service_worker": "background.js"
+  },
+
+  "permissions": ["activeTab", "tabs", "storage"],
+
+  "host_permissions": ["<all_urls>",
+  "https://api.groq.com/*"],
+
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

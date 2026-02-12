@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Apple iPhone 17 Pro Max</title>
+
+    <style>
+      :root {
+        --primary: #ff9900;
+        --danger: #b12704;
+        --muted: #565959;
+        --border: #ddd;
+      }
+
+      body {
+        font-family: Arial, sans-serif;
+        background: #f1f3f6;
+        margin: 0;
+        color: #111;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 20px auto;
+        background: #fff;
+        padding: 20px;
+        display: grid;
+        grid-template-columns: 1.2fr 2fr 1fr;
+        gap: 20px;
+      }
+
+      /* IMAGE */
+      .product-image img {
+        width: 100%;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+      }
+
+      /* MAIN INFO */
+      .title {
+        font-size: 26px;
+        font-weight: 600;
+      }
+
+      .rating {
+        margin: 8px 0;
+        color: #ffa41c;
+        font-size: 14px;
+      }
+
+      .rating span {
+        color: var(--muted);
+      }
+
+      .price {
+        margin-top: 10px;
+      }
+
+      .price .deal {
+        color: var(--danger);
+        font-size: 28px;
+        font-weight: bold;
+      }
+
+      .price .mrp {
+        text-decoration: line-through;
+        color: var(--muted);
+        margin-left: 10px;
+      }
+
+      .price .discount {
+        color: #cc0c39;
+        font-weight: bold;
+        margin-left: 10px;
+      }
+
+      .section {
+        margin-top: 20px;
+      }
+
+      .section h3 {
+        border-bottom: 2px solid #eee;
+        padding-bottom: 6px;
+        margin-bottom: 10px;
+      }
+
+      .features ul {
+        padding-left: 18px;
+      }
+
+      .features li {
+        margin-bottom: 8px;
+      }
+
+      /* BUY BOX */
+      .buy-box {
+        border: 1px solid var(--border);
+        padding: 20px;
+        border-radius: 10px;
+        position: sticky;
+        top: 20px;
+        height: fit-content;
+      }
+
+      .buy-box .price {
+        font-size: 24px;
+        color: var(--danger);
+        font-weight: bold;
+      }
+
+      .stock {
+        color: #007600;
+        margin: 10px 0;
+        font-weight: bold;
+      }
+
+      button {
+        width: 100%;
+        padding: 14px;
+        border-radius: 30px;
+        border: none;
+        font-size: 16px;
+        cursor: pointer;
+        margin-top: 10px;
+      }
+
+      .buy {
+        background: var(--primary);
+      }
+
+      .cart {
+        background: #ffd814;
+      }
+
+      button:hover {
+        opacity: 0.9;
+      }
+
+      /* RESPONSIVE */
+      @media (max-width: 900px) {
+        .container {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <body>
+      <div id="products"></div>
+    </body>
+
+    <script>
+      const PRODUCTS_API = [
+        {
+          id: 1,
+          name: "iPhone 17 Pro Max",
+          price: 159900,
+          mrp: 179900,
+          discount: 11,
+
+          rating: 4.7,
+          reviews: 21843,
+
+          storageGB: 256,
+          displayInch: 6.7,
+          displayType: "Super Retina XDR",
+
+          chip: "A18",
+          cameraMP: 48,
+          cameraType: "Triple",
+          batteryMAH: 5000,
+
+          is5G: true,
+          isWaterResistant: true,
+          isProModel: true,
+
+          color: "Space Black",
+          stock: "In stock",
+        },
+
+        {
+          id: 2,
+          name: "iPhone 17 Pro",
+          price: 139900,
+          mrp: 159900,
+          discount: 12,
+
+          rating: 4.6,
+          reviews: 18230,
+
+          storageGB: 256,
+          displayInch: 6.1,
+          displayType: "OLED",
+
+          chip: "A18",
+          cameraMP: 48,
+          cameraType: "Triple",
+          batteryMAH: 4400,
+
+          is5G: true,
+          isWaterResistant: true,
+          isProModel: true,
+
+          color: "Natural Titanium",
+          stock: "In stock",
+        },
+
+        {
+          id: 3,
+          name: "iPhone 17 Plus",
+          price: 99900,
+          mrp: 109900,
+          discount: 9,
+
+          rating: 4.5,
+          reviews: 26410,
+
+          storageGB: 128,
+          displayInch: 6.7,
+          displayType: "Retina",
+
+          chip: "A17",
+          cameraMP: 24,
+          cameraType: "Dual",
+          batteryMAH: 4800,
+
+          is5G: true,
+          isWaterResistant: true,
+          isProModel: false,
+
+          color: "Blue",
+          stock: "In stock",
+        },
+
+        {
+          id: 4,
+          name: "iPhone 17",
+          price: 79900,
+          mrp: 89900,
+          discount: 11,
+
+          rating: 4.4,
+          reviews: 31205,
+
+          storageGB: 128,
+          displayInch: 6.1,
+          displayType: "Retina",
+
+          chip: "A17",
+          cameraMP: 24,
+          cameraType: "Dual",
+          batteryMAH: 4200,
+
+          is5G: true,
+          isWaterResistant: false,
+          isProModel: false,
+
+          color: "Midnight",
+          stock: "In stock",
+        },
+
+        {
+          id: 5,
+          name: "iPhone 16",
+          price: 64900,
+          mrp: 74900,
+          discount: 13,
+
+          rating: 4.3,
+          reviews: 45890,
+
+          storageGB: 128,
+          displayInch: 6.1,
+          displayType: "Retina",
+
+          chip: "A16",
+          cameraMP: 12,
+          cameraType: "Dual",
+          batteryMAH: 4000,
+
+          is5G: true,
+          isWaterResistant: false,
+          isProModel: false,
+
+          color: "Starlight",
+          stock: "Limited stock",
+        },
+      ];
+
+      function renderComparisonTable() {
+        const table = `
+    <table border="1" cellspacing="0" cellpadding="12"
+           style="width:100%;border-collapse:collapse;background:#fff;">
+      <thead style="background:#f5f5f5;">
+        <tr>
+          <th>Model</th>
+          <th>Price (₹)</th>
+          <th>Chip</th>
+          <th>Camera (MP)</th>
+          <th>Battery (mAh)</th>
+          <th>Display</th>
+          <th>Storage (GB)</th>
+          <th>Pro</th>
+          <th>Water Resistant</th>
+        </tr>
+      </thead>
+      <tbody>   
+        ${PRODUCTS_API.map(
+          (p) => `
+          <tr>
+            <td><strong>${p.name}</strong></td>
+            <td>${p.price.toLocaleString()}</td>
+            <td>${p.chip}</td>
+            <td>${p.cameraMP}</td>
+            <td>${p.batteryMAH}</td>
+            <td>${p.displayInch}"</td>
+            <td>${p.storageGB}</td>
+            <td>${p.isProModel ? "✅" : "❌"}</td>
+            <td>${p.isWaterResistant ? "✅" : "❌"}</td>
+          </tr>
+        `,
+        ).join("")}
+      </tbody>
+    </table>
+  `;
+
+        document.getElementById("comparison").innerHTML = table;
+      }
+
+      function renderRecommendation() {
+        // Scoring logic (simple & explainable)
+        const scored = PRODUCTS_API.map((p) => ({
+          ...p,
+          score:
+            (p.isProModel ? 30 : 0) +
+            p.cameraMP +
+            Math.floor(p.batteryMAH / 100) +
+            Math.floor(p.rating * 10) -
+            Math.floor(p.price / 10000),
+        }));
+
+        const best = scored.sort((a, b) => b.score - a.score)[0];
+
+        document.getElementById("recommendation").innerHTML = `
+    <div style="margin:40px 0;padding:20px;border:2px solid #ff9900;border-radius:10px;background:#fff;">
+      <h2>✅ Recommended Phone: ${best.name}</h2>
+      <p><strong>Why you should buy this:</strong></p>
+      <ul>
+        <li>Best overall balance of <strong>performance, camera, and battery</strong></li>
+        <li>${best.cameraMP}MP camera – highest in comparison</li>
+        <li>${best.batteryMAH} mAh battery – long-lasting</li>
+        <li>${best.isProModel ? "Pro-grade features included" : "Excellent value for money"}</li>
+        <li>Rating: ${best.rating} ⭐ (${best.reviews.toLocaleString()} reviews)</li>
+      </ul>
+      <p><strong>Price:</strong> ₹${best.price.toLocaleString()}</p>
+    </div>
+  `;
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        renderComparisonTable();
+        renderRecommendation();
+      });
+      const container = document.getElementById("products");
+
+      container.innerHTML = PRODUCTS_API.map(
+        (product, index) => `
+    <div class="container product-${index}">
+
+      <!-- IMAGE -->
+      <div class="product-image">
+        <img
+          src="https://dummyimage.com/400x400/eeeeee/000000&text=${encodeURIComponent(product.name)}"
+          alt="${product.name}"
+        />
+      </div>
+
+      <!-- DETAILS -->
+      <div>
+        <div class="title">${product.name}</div>
+
+        <div class="rating">
+          ⭐⭐⭐⭐⭐
+          <span>${product.rating} | ${product.reviews.toLocaleString()} ratings</span>
+        </div>
+
+        <div class="price">
+          <span class="deal">₹${product.price.toLocaleString()}</span>
+          <span class="mrp">₹${product.mrp.toLocaleString()}</span>
+          <span class="discount">${product.discount}% off</span>
+        </div>
+
+        <div class="section">
+          <h3>Specifications</h3>
+          <ul>
+            <li><strong>Display:</strong> ${product.displayInch}" ${product.displayType}</li>
+            <li><strong>Chip:</strong> ${product.chip}</li>
+            <li><strong>Camera:</strong> ${product.cameraMP}MP (${product.cameraType})</li>
+            <li><strong>Battery:</strong> ${product.batteryMAH} mAh</li>
+            <li><strong>Storage:</strong> ${product.storageGB} GB</li>
+            <li><strong>5G:</strong> ${product.is5G ? "Yes" : "No"}</li>
+            <li><strong>Water Resistant:</strong> ${product.isWaterResistant ? "Yes" : "No"}</li>
+            <li><strong>Pro Model:</strong> ${product.isProModel ? "Yes" : "No"}</li>
+            <li><strong>Color:</strong> ${product.color}</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- BUY BOX -->
+      <div class="buy-box">
+        <div class="price">₹${product.price.toLocaleString()}</div>
+        <div class="stock">${product.stock}</div>
+
+        <button class="buy">Buy Now</button>
+        <button class="cart">Add to Cart</button>
+
+        <p style="font-size:13px;margin-top:10px;color:#555;">
+          FREE delivery by <strong>Tomorrow</strong><br />
+          Secure transaction
+        </p>
+      </div>
+
+    </div>   
+    ${
+      index === 0
+        ? ` <hr />
+          <!-- 🔽 COMPARISON SECTION (ONLY ONCE) -->
+  
+          <div id="comparison-section" style="max-width:1200px;margin:40px auto;">
+                    <h1 style="display:flex;justify-content:center;align-item:center">Analysis of Product </h1>
+            <div id="comparison"></div>
+            <div id="recommendation"></div>
+          </div>
+        `
+        : ""
+    }
+    <hr />
+  `,
+      ).join("");
+    </script>
+  </body>
+</html>
